@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # InvestoXpert Homepage
 
 A responsive Next.js App Router implementation of the InvestoXpert homepage, built with TypeScript and Tailwind CSS.
@@ -83,3 +84,6 @@ public/
 └── images/
     └── Homepage and section image assets
 ```
+=======
+# InvestoXpert_HomePage
+>>>>>>> 0224f406a472611365ee61c447befec93e5bacc4
