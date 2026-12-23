@@ -1,11 +1,11 @@
 # InvestoXpert Homepage
 
-A responsive, server-rendered Next.js App Router implementation of the InvestoXpert homepage, built with TypeScript, JavaScript, and Tailwind CSS.
+A responsive Next.js App Router implementation of the InvestoXpert homepage, built with TypeScript and Tailwind CSS.
 
 ## Tech Stack
 
 - **Framework:** Next.js 16 (App Router)
-- **Languages:** TypeScript & JavaScript (`src/lib/format.js`)
+- **Language:** TypeScript
 - **Styling:** Tailwind CSS v4 + `Plus Jakarta Sans` via `next/font/google`
 - **Rendering:** Server-Side Rendering (SSR) with interactive Client Component islands
 
@@ -40,20 +40,19 @@ npm run lint
 
 ## Implementation Approach
 
-### 1. Server-Side Rendering (SSR) with Next.js App Router
-- `src/app/page.tsx` is an **async Server Component**.
-- `getHomepageData()` resolves structured homepage data on the server (`src/data/homepage.ts`) and renders the full HTML payload server-side before streaming it to the browser.
-- Presentational sections (`HeroSection`, `PartnerStrip`, `ExploreCities`, `AwardsAndPillars`, `PresenceAndStats`, `ProcessAndValues`, `FaqAndFooter`) remain pure Server Components with zero client JavaScript overhead.
+### 1. Rendering with Next.js App Router
+- `src/app/page.tsx` composes the homepage sections using structured content from `src/data/homepage.ts`.
+- Next.js statically renders the homepage, while interactive sections use client components where needed.
 
 ### 2. Focused Client Islands
 Interactive UI controls are isolated into small `"use client"` components:
 - **`HeroSearch`**: Accessible `Buy` / `Rent` / `AI` search tabs with keyboard arrow navigation, property type selector, and location/query input.
-- **`FeaturedProjects`**: Category filter pills (`Newest`, `Highest ROI`, `Luxury`, `Ready To Move`, `Under Construction`) powered by pure JavaScript helpers in `src/lib/format.js`.
-- **`MarketInsightsCarousel`**: Scroll-snapping horizontal carousel with previous/next controls and a polite live status region.
+- **`FeaturedProjects`**: Category filter pills (`Newest`, `Highest ROI`, `Luxury`, `Ready To Move`, `Under Construction`) powered by helpers in `src/lib/format.ts`.
+- **`MarketInsightsCarousel`**: Rotating insight cards with previous/next controls.
 - **`TestimonialsAndEvents`**: Interactive client testimonial switcher with tab indicators and preview cards.
 
 ### 3. Responsive Design & Accessibility
-- Responsive grid layouts adapt cleanly across mobile (`375px+`), tablet (`768px+`), and desktop (`1280px+`) viewports.
+- Responsive layouts are checked across mobile, tablet, and desktop viewport sizes.
 - Native `<details>` / `<summary>` elements power the FAQ accordion with CSS `::details-content` transitions, keeping content searchable and keyboard-accessible without extra dependencies.
 
 ## Project Structure
@@ -79,10 +78,8 @@ src/
 ├── data/
 │   └── homepage.ts
 └── lib/
-    └── format.js
+    └── format.ts
 public/
 └── images/
-    ├── hero-couple.jpg
-    ├── logo-footer.svg
-    └── logo-header.svg
+    └── Homepage and section image assets
 ```

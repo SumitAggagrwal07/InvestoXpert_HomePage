@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Image from "next/image";
 import type { AwardItem, PillarItem } from "@/data/homepage";
 
 interface AwardsAndPillarsProps {
@@ -12,16 +11,16 @@ export function AwardsAndPillars({ awards, pillars }: AwardsAndPillarsProps) {
     <>
       <section
         aria-labelledby="awards-heading"
-        className="bg-[#f3f4f6] py-16 lg:py-20"
+        className="bg-[#f3f4f6] py-10 sm:py-12 lg:py-20"
       >
-        <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
+        <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
           <div className="max-w-[560px]">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#e51a4b]">
               AWARD &amp; RECOGNITION
             </p>
             <h2
               id="awards-heading"
-              className="mt-1.5 text-2xl sm:text-3xl font-bold tracking-tight text-gray-900"
+              className="mt-1.5 text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-gray-900"
             >
               A Decade of Trust. A Legacy of Excellence.
             </h2>
@@ -32,18 +31,18 @@ export function AwardsAndPillars({ awards, pillars }: AwardsAndPillarsProps) {
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="mt-6 sm:mt-8 lg:mt-10 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
             {awards.map((award) => (
               <article
                 key={award.id}
-                className="flex flex-col sm:flex-row overflow-hidden rounded-xl border border-gray-200 bg-white p-4 gap-4 shadow-sm"
+                className="flex flex-col sm:flex-row overflow-hidden rounded-xl border border-gray-200 bg-white p-2.5 lg:p-4 gap-2.5 lg:gap-4 shadow-sm"
               >
-                <div className="relative h-[160px] sm:h-auto sm:w-[205px] shrink-0 overflow-hidden rounded-lg bg-gray-100">
+                <div className="relative h-[108px] sm:h-auto sm:min-h-[112px] sm:w-[150px] md:min-h-[124px] md:w-[168px] lg:min-h-[162px] lg:w-[220px] xl:min-h-[188px] xl:w-[256px] shrink-0 overflow-hidden rounded-lg bg-gray-100">
                   <Image
                     src={award.image}
                     alt={award.title}
                     fill
-                    sizes="(max-width: 640px) 100vw, 205px"
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 180px, (max-width: 1279px) 220px, 256px"
                     className="object-cover"
                   />
                 </div>
@@ -53,7 +52,7 @@ export function AwardsAndPillars({ awards, pillars }: AwardsAndPillarsProps) {
                     <span className="inline-block rounded bg-[#e51a4b] px-3 py-1 text-[10px] font-semibold text-white">
                       {award.badge}
                     </span>
-                    <h3 className="mt-3 text-sm sm:text-base font-bold leading-snug text-gray-900">
+                    <h3 className="mt-2 sm:mt-3 text-sm lg:text-base font-bold leading-snug text-gray-900">
                       {award.title}
                     </h3>
                     <p className="mt-1.5 text-xs leading-relaxed text-gray-500">
@@ -90,26 +89,30 @@ export function AwardsAndPillars({ awards, pillars }: AwardsAndPillarsProps) {
 
       <section
         aria-label="Schedule a Free Consultation"
-        className="relative overflow-hidden bg-[#18120e] py-20 lg:py-24 text-white"
+        className="relative flex min-h-[300px] sm:min-h-[340px] lg:min-h-[465px] items-center overflow-hidden bg-[#18120e] py-10 sm:py-12 lg:py-0 text-white"
       >
         <Image
-          src="/images/consult-banner.jpg"
-          alt="Modern luxury residential interior"
+          src="/images/consultation-section-bg.png"
+          alt=""
           fill
           sizes="100vw"
-          className="object-cover object-right opacity-55"
+          className="hidden object-cover lg:block"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#120d0a] via-[#120d0a]/85 to-transparent"
+          className="absolute inset-y-0 left-0 hidden w-[58%] bg-[#120d0a] lg:block"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-y-0 left-[58%] hidden w-[18%] bg-gradient-to-r from-[#120d0a] to-transparent lg:block"
         />
 
-        <div className="relative mx-auto max-w-[1180px] px-5 sm:px-8">
+        <div className="relative mx-auto w-full max-w-[980px] px-5 sm:px-6">
           <div className="max-w-[580px]">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/85">
               YOUR JOURNEY START HERE
             </p>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-bold leading-tight">
+            <h2             className="mt-2 text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight">
               Schedule a Free Consultation
             </h2>
             <p className="mt-3 text-xs sm:text-sm leading-relaxed text-gray-300">
@@ -129,7 +132,7 @@ export function AwardsAndPillars({ awards, pillars }: AwardsAndPillarsProps) {
 
       <section
         aria-labelledby="pillars-heading"
-        className="bg-[#f4f3f1] py-16 lg:py-20"
+        className="bg-[#f4f3f1] py-10 sm:py-12 lg:py-20"
       >
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -163,7 +166,7 @@ export function AwardsAndPillars({ awards, pillars }: AwardsAndPillarsProps) {
               {pillars.map((pillar, idx) => (
                 <div
                   key={pillar.id}
-                  className="rounded-xl border border-gray-200/80 bg-white p-5 shadow-xs"
+                  className="rounded-xl border border-gray-200/80 bg-white p-2.5 sm:p-3 lg:p-5 shadow-xs"
                 >
                   <div
                     className={`flex h-10 w-10 items-center justify-center rounded-full ${pillar.iconBg} text-sm font-bold ${pillar.iconColor}`}

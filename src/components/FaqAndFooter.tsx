@@ -11,7 +11,7 @@ export function FaqAndFooter({ faqs }: FaqAndFooterProps) {
       <section
         id="contact-faq"
         aria-labelledby="faq-main-heading"
-        className="mx-auto max-w-[1180px] px-5 sm:px-8 py-16 lg:py-20"
+        className="mx-auto max-w-[1180px] px-5 sm:px-8 py-10 sm:py-12 lg:py-20"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6">
@@ -20,7 +20,7 @@ export function FaqAndFooter({ faqs }: FaqAndFooterProps) {
             </p>
             <h2
               id="faq-main-heading"
-              className="mt-3 text-3xl sm:text-4xl font-extrabold leading-tight text-gray-900"
+              className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight text-gray-900"
             >
               Every Great Investment
               <br />
@@ -50,9 +50,9 @@ export function FaqAndFooter({ faqs }: FaqAndFooterProps) {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative h-[260px] sm:h-[320px] w-full overflow-hidden rounded-xl shadow-md">
+            <div className="relative h-[190px] sm:h-[240px] lg:h-[320px] w-full overflow-hidden rounded-xl shadow-md">
               <Image
-                src="/images/faq-meeting.jpg"
+                src="/images/faq-consultation.png"
                 alt="InvestoXpert advisors consulting with clients"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -62,7 +62,7 @@ export function FaqAndFooter({ faqs }: FaqAndFooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 rounded-xl border border-gray-200 bg-[#f9fafb] p-6 sm:p-10">
+        <div className="mt-8 sm:mt-10 lg:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 rounded-xl border border-gray-200 bg-[#f9fafb] p-4 sm:p-6 lg:p-10">
           <div className="lg:col-span-5 flex items-center gap-5 lg:border-r lg:border-gray-200 lg:pr-8">
             <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-[#e51a4b] text-3xl font-bold text-[#e51a4b]">
               ?
@@ -106,24 +106,24 @@ export function FaqAndFooter({ faqs }: FaqAndFooterProps) {
       </section>
 
       <footer className="bg-black text-gray-300">
-        <div className="mx-auto max-w-[1180px] px-5 sm:px-8 py-14">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-4">
+        <div className="mx-auto max-w-[1180px] px-5 sm:px-8 py-8 sm:py-10 lg:py-14">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-7 sm:gap-8 lg:gap-10 text-center lg:text-left">
+            <div className="flex flex-col items-center lg:col-span-4 lg:items-start">
               <Image
                 src="/images/logo-footer.svg"
                 alt="InvestoXpert"
                 width={142}
                 height={60}
-                className="h-12 w-auto"
+                className="h-10 sm:h-12 w-auto"
               />
-              <p className="mt-4 max-w-[290px] text-xs leading-relaxed text-gray-400">
+              <p className="mt-3 sm:mt-4 max-w-[290px] text-xs leading-relaxed text-gray-400">
                 InvestoXpert is one of the fastest growing companies in real
                 estate arena offering comprehensive real estate solutions to
                 fulfill myriad requirements of customers.
               </p>
             </div>
 
-            <div className="lg:col-span-4 space-y-2.5 text-xs">
+            <div className="lg:col-span-4 space-y-2 text-xs">
               <h3 className="text-sm font-bold text-white">Contact Us</h3>
               <p className="text-gray-400 leading-relaxed">
                 C-67, 2nd Floor, Sector 63, Noida, Uttar Pradesh 201301 (U.P)
@@ -132,7 +132,7 @@ export function FaqAndFooter({ faqs }: FaqAndFooterProps) {
               <p className="text-gray-400">MAIL US: info@investoxpert.com</p>
             </div>
 
-            <div className="lg:col-span-2 space-y-2.5 text-xs">
+            <div className="lg:col-span-2 space-y-2 text-xs">
               <h3 className="text-sm font-bold text-white">Contact Us</h3>
               <ul className="space-y-2 text-gray-400">
                 <li>
@@ -158,7 +158,7 @@ export function FaqAndFooter({ faqs }: FaqAndFooterProps) {
               </ul>
             </div>
 
-            <div className="lg:col-span-2 space-y-2.5 text-xs">
+            <div className="lg:col-span-2 space-y-2 text-xs">
               <h3 className="text-sm font-bold text-white">Resources</h3>
               <ul className="space-y-2 text-gray-400">
                 <li>
@@ -175,7 +175,7 @@ export function FaqAndFooter({ faqs }: FaqAndFooterProps) {
             </div>
           </div>
 
-          <div className="mt-12 border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+          <div className="mt-8 sm:mt-10 lg:mt-12 border-t border-white/10 pt-5 sm:pt-6 flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-3 sm:gap-4 text-center lg:text-left text-xs text-gray-500">
             <p>© 2026 InvestoXpert. All rights reserved.</p>
             <p>RERA Compliant Real Estate Advisory</p>
           </div>

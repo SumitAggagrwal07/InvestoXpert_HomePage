@@ -1,10 +1,79 @@
 import Image from "next/image";
-import Image from "next/image";
 import type { ProcessStep, ValueItem } from "@/data/homepage";
 
 interface ProcessAndValuesProps {
   steps: ProcessStep[];
   values: ValueItem[];
+}
+
+function ValueIcon({ icon }: { icon: ValueItem["icon"] }) {
+  if (icon === "shield") {
+    return (
+      <svg
+        aria-hidden="true"
+        className="h-7 w-7"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+      >
+        <path d="M12 2 4 5v6c0 5.2 3.4 9.6 8 11 4.6-1.4 8-5.8 8-11V5l-8-3Z" />
+        <path
+          d="m8.5 12 2.2 2.2 4.8-4.8"
+          fill="none"
+          stroke="white"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.8"
+        />
+      </svg>
+    );
+  }
+
+  if (icon === "clipboard") {
+    return (
+      <svg
+        aria-hidden="true"
+        className="h-7 w-7"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <rect x="5" y="4" width="14" height="18" rx="2" />
+        <path d="M9 4.5h6a1.5 1.5 0 0 0-3-1 1.5 1.5 0 0 0-3 1ZM8.5 11h7M8.5 15h7M8.5 19h4" />
+      </svg>
+    );
+  }
+
+  if (icon === "handshake") {
+    return (
+      <svg
+        aria-hidden="true"
+        className="h-7 w-7"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="m3 9 4-4 4 2h3l3-1 4 4-3 3-2-1-3 3a2 2 0 0 1-3 0l-3-3-2 1-2-4Z" />
+        <path d="m7 14 2 2m1-4 4 4a2 2 0 0 0 3-1m-4-4 3 3a2 2 0 0 0 3-1m-9-8-2 2m10-1 2 2" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      aria-hidden="true"
+      className="h-7 w-7"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+    >
+      <path d="M7 3h10v2h3v3a5 5 0 0 1-5 5h-.3A5 5 0 0 1 13 15v3h4v3H7v-3h4v-3a5 5 0 0 1-1.7-2H9a5 5 0 0 1-5-5V5h3V3Zm0 4H6v1a3 3 0 0 0 3 3h.1A8 8 0 0 1 7 7Zm11 0a8 8 0 0 1-2.1 4H16a3 3 0 0 0 3-3V7h-1Z" />
+    </svg>
+  );
 }
 
 export function ProcessAndValues({ steps, values }: ProcessAndValuesProps) {
@@ -13,17 +82,17 @@ export function ProcessAndValues({ steps, values }: ProcessAndValuesProps) {
       <section
         id="our-process"
         aria-labelledby="process-heading"
-        className="mx-auto max-w-[1180px] px-5 sm:px-8 py-16 lg:py-20"
+        className="mx-auto max-w-[1180px] px-5 sm:px-8 py-10 sm:py-12 lg:py-20"
       >
         <div className="grid grid-cols-1 lg:grid-cols-2 overflow-hidden rounded-xl bg-[#0b101b] text-white shadow-md">
-          <div className="p-8 sm:p-12 flex flex-col justify-center">
+          <div className="p-5 sm:p-8 lg:p-12 flex flex-col justify-center">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#e51a4b]">
               OUR INVESTMENT JOURNEY
             </p>
             <div className="mt-2 h-px w-40 bg-[#e51a4b]/60" />
             <h2
               id="process-heading"
-              className="mt-5 text-3xl sm:text-4xl font-bold leading-tight"
+              className="mt-4 sm:mt-5 text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight"
             >
               Buy Your Dream Home with Confidence
             </h2>
@@ -32,9 +101,9 @@ export function ProcessAndValues({ steps, values }: ProcessAndValuesProps) {
               team guides you from property search to home ownership.
             </p>
           </div>
-          <div className="relative min-h-[250px] lg:min-h-[320px]">
+          <div className="relative min-h-[200px] sm:min-h-[240px] lg:min-h-[320px]">
             <Image
-              src="/images/journey-banner.jpg"
+              src="/images/journey-advisory.png"
               alt="InvestoXpert advisory consultation"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -43,7 +112,7 @@ export function ProcessAndValues({ steps, values }: ProcessAndValuesProps) {
           </div>
         </div>
 
-        <div className="mx-auto mt-14 max-w-[440px] text-center">
+        <div className="mx-auto mt-10 sm:mt-12 lg:mt-14 max-w-[440px] text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gray-800">
             OUR COMMITMENT. YOUR GROWTH.
           </p>
@@ -54,18 +123,18 @@ export function ProcessAndValues({ steps, values }: ProcessAndValuesProps) {
           </p>
         </div>
 
-        <div className="relative mt-14">
+        <div className="relative mt-10 sm:mt-12 lg:mt-14">
           <div
             aria-hidden="true"
             className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-gray-300"
           />
-          <div className="space-y-10 md:space-y-14">
+          <div className="space-y-8 sm:space-y-10 md:space-y-14">
             {steps.map((step, idx) => {
               const isTextRight = idx % 2 === 0;
               return (
                 <div
                   key={step.number}
-                  className="relative grid grid-cols-1 md:grid-cols-2 gap-8 items-center"
+                  className="relative grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 items-center"
                 >
                   <div
                     aria-hidden="true"
@@ -79,7 +148,7 @@ export function ProcessAndValues({ steps, values }: ProcessAndValuesProps) {
                         : "md:pl-12 md:col-start-2 order-2"
                     }
                   >
-                    <div className="relative h-[200px] w-full overflow-hidden rounded-xl shadow-sm">
+                    <div className="relative h-[148px] sm:h-[168px] lg:h-[200px] w-full overflow-hidden rounded-xl shadow-sm">
                       <Image
                         src={step.image}
                         alt={step.heading}
@@ -97,11 +166,11 @@ export function ProcessAndValues({ steps, values }: ProcessAndValuesProps) {
                         : "md:pr-12 md:col-start-1 md:row-start-1 order-1 flex items-center gap-5"
                     }
                   >
-                    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-pink-100 text-xl font-bold text-[#e51a4b]">
+                    <div className="flex h-12 w-12 sm:h-14 sm:w-14 lg:h-16 lg:w-16 shrink-0 items-center justify-center rounded-full bg-pink-100 text-base sm:text-lg lg:text-xl font-bold text-[#e51a4b]">
                       {step.number}
                     </div>
                     <div>
-                      <h3 className="text-lg font-bold text-gray-900">
+                      <h3 className="text-base sm:text-lg font-bold text-gray-900">
                         {step.heading}
                       </h3>
                       <p className="mt-0.5 text-xs font-semibold text-gray-800">
@@ -121,14 +190,14 @@ export function ProcessAndValues({ steps, values }: ProcessAndValuesProps) {
 
       <section
         aria-labelledby="values-heading"
-        className="bg-white py-16 lg:py-20"
+        className="bg-white py-10 sm:py-12 lg:py-20"
       >
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5">
               <h2
                 id="values-heading"
-                className="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900"
+                className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-gray-900"
               >
                 What We Stand For
               </h2>
@@ -139,9 +208,9 @@ export function ProcessAndValues({ steps, values }: ProcessAndValuesProps) {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="relative h-[280px] sm:h-[360px] w-full overflow-hidden rounded-xl shadow-md">
+              <div className="relative h-[200px] sm:h-[260px] lg:h-[360px] w-full overflow-hidden rounded-xl shadow-md">
                 <Image
-                  src="/images/team-values.jpg"
+                  src="/images/team-values-large.png"
                   alt="InvestoXpert team"
                   fill
                   sizes="(max-width: 1024px) 100vw, 60vw"
@@ -152,10 +221,10 @@ export function ProcessAndValues({ steps, values }: ProcessAndValuesProps) {
           </div>
 
           <div className="relative z-10 lg:-mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 rounded-xl border border-gray-200 bg-white shadow-lg divide-y sm:divide-y-0 sm:divide-x divide-gray-200">
-            {values.map((val, idx) => (
-              <div key={val.id} className="p-6 text-center">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-sm font-bold text-gray-900">
-                  0{idx + 1}
+            {values.map((val) => (
+              <div key={val.id} className="p-3 sm:p-4 lg:p-6 text-center">
+                <span className="inline-flex h-10 w-10 items-center justify-center text-gray-950">
+                  <ValueIcon icon={val.icon} />
                 </span>
                 <h3 className="mt-4 text-xs font-bold tracking-wider text-gray-900">
                   {val.heading}
@@ -172,11 +241,11 @@ export function ProcessAndValues({ steps, values }: ProcessAndValuesProps) {
 
       <section
         aria-label="Connect with InvestoXpert"
-        className="bg-[#efefef] py-14 lg:py-16"
+        className="bg-[#efefef] py-10 sm:py-12 lg:py-16"
       >
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7">
-            <h2 className="text-3xl sm:text-4xl font-bold leading-tight text-gray-900">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight text-gray-900">
               Your Dream Home Is Just
               <br />
               One Connection Away
@@ -194,13 +263,13 @@ export function ProcessAndValues({ steps, values }: ProcessAndValuesProps) {
           </div>
 
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="relative h-[220px] w-full max-w-[360px] overflow-hidden rounded-xl">
+            <div className="relative h-[190px] sm:h-[220px] lg:h-[260px] w-full max-w-[420px]">
               <Image
-                src="/images/dream-home-family.jpg"
-                alt="Happy family planning their dream home"
+                src="/images/family-dream-home.png"
+                alt="Family imagining their future home"
                 fill
-                sizes="360px"
-                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 420px"
+                className="object-contain"
               />
             </div>
           </div>

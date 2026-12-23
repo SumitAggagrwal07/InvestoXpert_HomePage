@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import Image from "next/image";
 import type { EventItem, TestimonialItem } from "@/data/homepage";
 
 interface TestimonialsAndEventsProps {
@@ -22,7 +21,7 @@ export function TestimonialsAndEvents({
     <>
       <section
         aria-labelledby="testimonials-heading"
-        className="bg-[#0f1114] py-16 lg:py-24 text-white"
+        className="bg-[#0f1114] py-10 sm:py-12 lg:py-24 text-white"
       >
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-3">
@@ -31,7 +30,7 @@ export function TestimonialsAndEvents({
             </p>
             <h2
               id="testimonials-heading"
-              className="mt-2 text-2xl sm:text-3xl font-bold leading-snug text-white"
+              className="mt-2 text-xl sm:text-2xl lg:text-3xl font-bold leading-snug text-white"
             >
               Their Stories Say It Best
             </h2>
@@ -52,7 +51,7 @@ export function TestimonialsAndEvents({
 
           <div className="lg:col-span-6">
             <div className="overflow-hidden rounded-xl border border-white/15 bg-[#16191d] shadow-xl">
-              <div className="relative h-[240px] sm:h-[260px] w-full">
+              <div className="relative h-[168px] sm:h-[204px] lg:h-[260px] w-full">
                 <Image
                   src={current.image}
                   alt={current.author}
@@ -71,7 +70,7 @@ export function TestimonialsAndEvents({
                 </div>
               </div>
 
-              <div className="p-6">
+              <div className="p-3 sm:p-4 lg:p-6">
                 <blockquote className="text-xs sm:text-sm leading-relaxed text-gray-200">
                   {current.quote}
                 </blockquote>
@@ -118,11 +117,11 @@ export function TestimonialsAndEvents({
                   key={t.id}
                   type="button"
                   onClick={() => setActiveIdx(originalIdx)}
-                  className="flex w-full items-center gap-3 rounded-lg border border-white/10 bg-white/5 p-3 text-left transition-colors hover:border-[#e51a4b] cursor-pointer"
+                  className="flex w-full items-center gap-2 sm:gap-3 rounded-lg border border-white/10 bg-white/5 p-2 lg:p-3 text-left transition-colors hover:border-[#e51a4b] cursor-pointer"
                 >
                   <div className="relative h-14 w-16 shrink-0 overflow-hidden rounded bg-gray-800">
                     <Image
-                      src={t.image}
+                      src={t.thumbnailImage ?? t.image}
                       alt={t.author}
                       fill
                       sizes="64px"
@@ -146,16 +145,16 @@ export function TestimonialsAndEvents({
 
       <section
         aria-labelledby="events-heading"
-        className="border-b border-gray-200 bg-white py-16"
+        className="border-b border-gray-200 bg-white py-10 sm:py-12 lg:py-16"
       >
-        <div className="mx-auto max-w-[1180px] px-5 sm:px-8 flex flex-col lg:flex-row lg:items-center gap-8">
+        <div className="mx-auto max-w-[1180px] px-5 sm:px-8 flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-8">
           <div className="lg:w-[250px] shrink-0">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#e51a4b]">
               PAST EVENTS
             </p>
             <h2
               id="events-heading"
-              className="mt-2 text-2xl font-bold leading-snug text-gray-900"
+              className="mt-2 text-xl sm:text-2xl font-bold leading-snug text-gray-900"
             >
               Meet, Learn &amp; Grow Together
             </h2>
@@ -172,11 +171,11 @@ export function TestimonialsAndEvents({
             </a>
           </div>
 
-          <div className="grid flex-1 grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div className="grid flex-1 grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 sm:gap-3">
             {events.map((ev) => (
               <article
                 key={ev.id}
-                className={`relative overflow-hidden rounded-xl min-h-[190px] flex flex-col justify-end p-3.5 text-white ${
+                className={`relative overflow-hidden rounded-xl min-h-[140px] sm:min-h-[156px] lg:min-h-[190px] flex flex-col justify-end p-2.5 text-white ${
                   ev.wide ? "lg:col-span-2" : ""
                 }`}
               >

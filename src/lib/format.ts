@@ -2,14 +2,6 @@ type TaggedItem = {
   categories?: string[];
 };
 
-export function formatInrPrice(amountInLakhs: number) {
-  if (amountInLakhs >= 100) {
-    const crores = (amountInLakhs / 100).toFixed(2).replace(/\.00$/, "");
-    return `₹${crores} Cr`;
-  }
-  return `₹${amountInLakhs} L`;
-}
-
 export function filterByTag<T extends TaggedItem>(items: T[], activeFilter: string) {
   if (!activeFilter || activeFilter === "Newest") {
     return items;

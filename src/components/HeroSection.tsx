@@ -1,21 +1,29 @@
 import Image from "next/image";
+import Link from "next/link";
 import { HeroSearch } from "./HeroSearch";
 
 export function HeroSection() {
   return (
-    <header className="relative min-h-[640px] lg:min-h-[740px] w-full overflow-hidden bg-[#0a0b0e] text-white">
+    <header className="relative flex min-h-[590px] w-full flex-col overflow-hidden bg-[#0a0b0e] text-white lg:min-h-[100svh]">
       <Image
-        src="/images/hero-luxury-skyline.jpg"
-        alt="Couple on a luxury high-rise terrace overlooking a modern illuminated city skyline"
+        src="/images/hero-family-home.png"
+        alt=""
         fill
         priority
         sizes="100vw"
-        className="object-cover object-right md:object-center"
+        className="object-cover object-[62%_top]"
+      />
+      <Image
+        src="/images/hero-family-home.png"
+        alt="A family spending time together in their living room"
+        fill
+        sizes="100vw"
+        className="hidden object-contain object-right lg:block"
       />
 
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#090a0d] via-[#090a0d]/80 to-[#090a0d]/25"
+        className="absolute inset-0 bg-gradient-to-r from-black via-black/75 to-black/25 sm:to-transparent"
       />
       <div
         aria-hidden="true"
@@ -24,10 +32,10 @@ export function HeroSection() {
 
       <nav
         aria-label="Primary navigation"
-        className="relative z-10 mx-auto flex h-20 sm:h-24 max-w-[1280px] items-center justify-between px-5 sm:px-8 lg:px-10"
+        className="relative z-10 mx-auto flex h-20 w-full max-w-[1200px] shrink-0 items-center justify-between px-5 sm:h-24 sm:px-8 lg:px-10"
       >
-        <a
-          href="#"
+        <Link
+          href="/"
           className="inline-flex items-center focus-visible:outline-2 focus-visible:outline-white rounded"
           aria-label="InvestoXpert Home"
         >
@@ -39,7 +47,7 @@ export function HeroSection() {
             priority
             className="h-11 sm:h-14 w-auto"
           />
-        </a>
+        </Link>
 
         <a
           href="#contact-faq"
@@ -49,25 +57,28 @@ export function HeroSection() {
         </a>
       </nav>
 
-      <div className="relative z-10 mx-auto flex max-w-[1280px] flex-col justify-center px-5 sm:px-8 lg:px-10 pt-6 sm:pt-10 pb-12 sm:pb-16">
-        <div className="max-w-[580px]">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1224px] flex-1 flex-col justify-between px-5 pb-6 pt-6 sm:px-8 sm:pb-8 sm:pt-10 lg:pl-16 lg:pr-10 lg:pt-12 lg:pb-8">
+        <div className="max-w-[500px]">
           <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-white/90">
-            TRUSTED BY 10,000+ HAPPY PROPERTY BUYERS
+            TRUSTED BY 10,000+ PROPERTY BUYERS
           </p>
 
-          <h1 className="mt-3 text-4xl sm:text-5xl lg:text-[54px] font-extrabold leading-[1.1] tracking-tight text-white">
-            Find Your
-            <br />
-            Perfect Property
+          <h1 className="mt-2 text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[64px]">
+            India’s
           </h1>
+          <p className="mt-1 text-lg font-bold leading-tight text-[#e51a4b] sm:text-2xl lg:text-3xl">
+            #1 Real Estate Partner
+          </p>
 
-          <p className="mt-4 max-w-[460px] text-base sm:text-lg leading-relaxed text-white/85">
-            Verified properties, expert advice, and seamless support from search
-            to ownership.
+          <p className="mt-4 max-w-[500px] text-[13px] leading-5 text-white/85 sm:text-base sm:leading-relaxed lg:text-lg">
+            We don&apos;t just help you find a property. From identifying
+            high-potential opportunities to supporting you beyond the purchase,
+            InvestoXpert brings the expertise needed to help you invest with
+            confidence all across India.
           </p>
         </div>
 
-        <div className="mt-8 sm:mt-10">
+        <div className="mt-5 sm:mt-10 lg:-translate-y-8">
           <HeroSearch />
         </div>
       </div>
