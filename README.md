@@ -1,30 +1,32 @@
-<<<<<<< HEAD
 # InvestoXpert Homepage
 
-A responsive Next.js App Router implementation of the InvestoXpert homepage, built with TypeScript and Tailwind CSS.
+A responsive implementation of the InvestoXpert homepage based on the [Figma design](https://www.figma.com/design/JQF99N8wqdjJP60cE1ZOCs/Investoxpert-Final?node-id=0-1).
 
 ## Tech Stack
 
-- **Framework:** Next.js 16 (App Router)
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS v4 + `Plus Jakarta Sans` via `next/font/google`
-- **Rendering:** Server-Side Rendering (SSR) with interactive Client Component islands
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS v4
+- Plus Jakarta Sans via `next/font/google`
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 18+ (tested with Node 24)
-- npm 9+
+- Node.js 20.9 or later
+- npm
 
-### Installation & Local Development
+### Installation
 
 ```bash
+git clone https://github.com/SumitAggagrwal07/InvestoXpert_HomePage.git
+cd InvestoXpert_HomePage
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open http://localhost:3000 in your browser.
 
 ### Production Build
 
@@ -41,20 +43,33 @@ npm run lint
 
 ## Implementation Approach
 
-### 1. Rendering with Next.js App Router
-- `src/app/page.tsx` composes the homepage sections using structured content from `src/data/homepage.ts`.
-- Next.js statically renders the homepage, while interactive sections use client components where needed.
+### 1. Planning and Structure
 
-### 2. Focused Client Islands
-Interactive UI controls are isolated into small `"use client"` components:
-- **`HeroSearch`**: Accessible `Buy` / `Rent` / `AI` search tabs with keyboard arrow navigation, property type selector, and location/query input.
-- **`FeaturedProjects`**: Category filter pills (`Newest`, `Highest ROI`, `Luxury`, `Ready To Move`, `Under Construction`) powered by helpers in `src/lib/format.ts`.
-- **`MarketInsightsCarousel`**: Rotating insight cards with previous/next controls.
-- **`TestimonialsAndEvents`**: Interactive client testimonial switcher with tab indicators and preview cards.
+The Figma homepage is divided into section-wise components, such as the hero, featured projects, market insights, testimonials and FAQ. `src/app/page.tsx` composes them, which keeps each section easier to read and update.
 
-### 3. Responsive Design & Accessibility
-- Responsive layouts are checked across mobile, tablet, and desktop viewport sizes.
-- Native `<details>` / `<summary>` elements power the FAQ accordion with CSS `::details-content` transitions, keeping content searchable and keyboard-accessible without extra dependencies.
+### 2. App Router and Rendering
+
+- `src/app/layout.tsx` handles the shared layout, metadata and font.
+- Components are Server Components by default. `"use client"` is used only where browser state or event handling is needed.
+- The homepage uses local static content, so it is pre-rendered at build time (static rendering).
+- SSR, in comparison, generates HTML on each request and suits request-specific or frequently changing data.
+
+### 3. Data and Logic
+
+Page content is kept in `src/data/homepage.ts`, separate from the UI. Helper functions, including those used for project filtering, are in `src/lib/format.ts`.
+
+### 4. Interactive Features
+
+- **Hero search:** Buy, Rent and AI tabs with keyboard arrow navigation, a property type selector and a search input.
+- **Featured projects:** Filters for Newest, Highest ROI, Luxury, Ready To Move and Under Construction.
+- **Market insights:** Carousel with previous and next controls.
+- **Testimonials:** Switchable client testimonials with tab indicators.
+- **Event popup:** Popup for event information.
+
+### 5. Responsiveness and Accessibility
+
+- Tailwind breakpoints adapt the layout for mobile, tablet and desktop.
+- The FAQ uses native `<details>` and `<summary>` elements, which are keyboard accessible without extra libraries.
 
 ## Project Structure
 
@@ -62,10 +77,12 @@ Interactive UI controls are isolated into small `"use client"` components:
 src/
 ├── app/
 │   ├── globals.css
+│   ├── icon.svg
 │   ├── layout.tsx
 │   └── page.tsx
 ├── components/
 │   ├── AwardsAndPillars.tsx
+│   ├── EventPopup.tsx
 │   ├── ExploreCities.tsx
 │   ├── FaqAndFooter.tsx
 │   ├── FeaturedProjects.tsx
@@ -82,8 +99,8 @@ src/
     └── format.ts
 public/
 └── images/
-    └── Homepage and section image assets
 ```
-=======
-# InvestoXpert_HomePage
->>>>>>> 0224f406a472611365ee61c447befec93e5bacc4
+
+## AI Assistance
+
+GitHub Copilot was used as an AI coding assistant for implementation suggestions, debugging and iterative refinement.
